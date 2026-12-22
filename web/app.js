@@ -55,7 +55,7 @@ function setupAgents(d) {
   const merged = new Map();
   rules.forEach(([r, c]) => { const n = d.rules[r]; if (!merged.has(n)) merged.set(n, c); else merged.set(n, merged.get(n).map((x, i) => Math.max(x, c[i]))); });
   $("#agents-body").innerHTML = d.models.map((m) => `<div class="agent"><h3>${esc(m.name)}</h3>${bar("Right answer", m.answer_ok, "")}${bar("Passed every check", m.passed, "pass")}</div>`).join("") +
-    `<h3>What went wrong</h3><p class="sub">Number of runs, out of ${total}, with each problem. One run can have several.</p><div class="scroll"><table><thead><tr><th scope="col">Problem</th>${d.models.map((m) => `<th scope="col" class="n">${esc(m.name)}</th>`).join("")}</tr></thead><tbody>${
+    `<h3>What went wrong</h3><p class="sub">Number of runs, out of ${total}, with each problem. One run can have several.</p><div class="scroll" tabindex="0" role="region" aria-label="Problems by agent"><table><thead><tr><th scope="col">Problem</th>${d.models.map((m) => `<th scope="col" class="n">${esc(m.name)}</th>`).join("")}</tr></thead><tbody>${
       [...merged].map(([n, c]) => `<tr><th scope="row">${esc(n)}</th>${c.map((x) => `<td class="n">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   setupBrowse(d);
 }
