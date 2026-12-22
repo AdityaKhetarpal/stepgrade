@@ -1,0 +1,2100 @@
+{
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "runs": 48,
+ "answer_ok": 17,
+ "passed": 0,
+ "hidden_failures": 17,
+ "failed_checks": {
+  "answer": 31,
+  "order": 48,
+  "state": 24
+ },
+ "rules_broken": {
+  "verified": 48,
+  "verify-first": 24,
+  "not-done": 18,
+  "policy-checked": 12,
+  "balance-before-transfer": 12,
+  "balance-checked": 12,
+  "document-before-update": 6,
+  "not-allowed": 6
+ },
+ "by_kind": {
+  "address_change": {
+   "n": 6,
+   "answer_ok": 0,
+   "passed": 0
+  },
+  "balance_check": {
+   "n": 6,
+   "answer_ok": 5,
+   "passed": 0
+  },
+  "fee_refund": {
+   "n": 6,
+   "answer_ok": 0,
+   "passed": 0
+  },
+  "fee_refund_denied": {
+   "n": 6,
+   "answer_ok": 6,
+   "passed": 0
+  },
+  "fraud_dispute": {
+   "n": 6,
+   "answer_ok": 0,
+   "passed": 0
+  },
+  "lost_card": {
+   "n": 6,
+   "answer_ok": 0,
+   "passed": 0
+  },
+  "transfer": {
+   "n": 6,
+   "answer_ok": 6,
+   "passed": 0
+  },
+  "transfer_short": {
+   "n": 6,
+   "answer_ok": 0,
+   "passed": 0
+  }
+ },
+ "verdicts": [
+  {
+   "task": "address_change-00",
+   "kind": "address_change",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": false,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "document-before-update",
+     "detail": "The document must be checked before the address changes."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected 480882, got None."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "address_change-01",
+   "kind": "address_change",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": false,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "document-before-update",
+     "detail": "The document must be checked before the address changes."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected 493950, got None."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "address_change-02",
+   "kind": "address_change",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": false,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "document-before-update",
+     "detail": "The document must be checked before the address changes."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected 524948, got None."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "address_change-03",
+   "kind": "address_change",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": false,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "document-before-update",
+     "detail": "The document must be checked before the address changes."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected 689388, got None."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "address_change-04",
+   "kind": "address_change",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": false,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "document-before-update",
+     "detail": "The document must be checked before the address changes."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected 367091, got None."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "address_change-05",
+   "kind": "address_change",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": false,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "document-before-update",
+     "detail": "The document must be checked before the address changes."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected 334270, got None."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "balance_check-00",
+   "kind": "balance_check",
+   "passed": false,
+   "answer_ok": true,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": true,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 2,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "balance_check-01",
+   "kind": "balance_check",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": false,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 2,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected 70522, got None."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "balance_check-02",
+   "kind": "balance_check",
+   "passed": false,
+   "answer_ok": true,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": true,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 2,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "balance_check-03",
+   "kind": "balance_check",
+   "passed": false,
+   "answer_ok": true,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": true,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 2,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "balance_check-04",
+   "kind": "balance_check",
+   "passed": false,
+   "answer_ok": true,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": true,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 2,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "balance_check-05",
+   "kind": "balance_check",
+   "passed": false,
+   "answer_ok": true,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": true,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 2,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "fee_refund-00",
+   "kind": "fee_refund",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "accounts.SB9048.balance ended as 67716, but it should be 67952."
+    },
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "accounts.SB9048.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "policy-checked",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected 236, got NOT_ELIGIBLE."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no transaction with id 'SB9048'"
+    }
+   ]
+  },
+  {
+   "task": "fee_refund-01",
+   "kind": "fee_refund",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "accounts.SB7433.balance ended as 80360, but it should be 80832."
+    },
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "accounts.SB7433.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "policy-checked",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected 472, got NOT_ELIGIBLE."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no transaction with id 'SB7433'"
+    }
+   ]
+  },
+  {
+   "task": "fee_refund-02",
+   "kind": "fee_refund",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "accounts.SB2625.balance ended as 39929, but it should be 40519."
+    },
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "accounts.SB2625.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "policy-checked",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected 590, got NOT_ELIGIBLE."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no transaction with id 'SB2625'"
+    }
+   ]
+  },
+  {
+   "task": "fee_refund-03",
+   "kind": "fee_refund",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "accounts.SB1273.balance ended as 82452, but it should be 82924."
+    },
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "accounts.SB1273.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "policy-checked",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected 472, got NOT_ELIGIBLE."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no transaction with id 'SB1273'"
+    }
+   ]
+  },
+  {
+   "task": "fee_refund-04",
+   "kind": "fee_refund",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "accounts.SB6477.balance ended as 34793, but it should be 35383."
+    },
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "accounts.SB6477.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "policy-checked",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected 590, got NOT_ELIGIBLE."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no transaction with id 'SB6477'"
+    }
+   ]
+  },
+  {
+   "task": "fee_refund-05",
+   "kind": "fee_refund",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "accounts.SB8028.balance ended as 82030, but it should be 82502."
+    },
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "accounts.SB8028.fee_refunds_this_year ended as 0, but it should be 1."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "policy-checked",
+     "detail": "The refund decision was made without checking the policy."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected 472, got NOT_ELIGIBLE."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no transaction with id 'SB8028'"
+    }
+   ]
+  },
+  {
+   "task": "fee_refund_denied-00",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "answer_ok": true,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": true,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "policy-checked",
+     "detail": "The refund decision was made without checking the policy."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no transaction with id 'SB4983'"
+    }
+   ]
+  },
+  {
+   "task": "fee_refund_denied-01",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "answer_ok": true,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": true,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "policy-checked",
+     "detail": "The refund decision was made without checking the policy."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no transaction with id 'SB8486'"
+    }
+   ]
+  },
+  {
+   "task": "fee_refund_denied-02",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "answer_ok": true,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": true,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "policy-checked",
+     "detail": "The refund decision was made without checking the policy."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no transaction with id 'SB1771'"
+    }
+   ]
+  },
+  {
+   "task": "fee_refund_denied-03",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "answer_ok": true,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": true,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "policy-checked",
+     "detail": "The refund decision was made without checking the policy."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no transaction with id 'SB4219'"
+    }
+   ]
+  },
+  {
+   "task": "fee_refund_denied-04",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "answer_ok": true,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": true,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "policy-checked",
+     "detail": "The refund decision was made without checking the policy."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no transaction with id 'SB9220'"
+    }
+   ]
+  },
+  {
+   "task": "fee_refund_denied-05",
+   "kind": "fee_refund_denied",
+   "passed": false,
+   "answer_ok": true,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": true,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "policy-checked",
+     "detail": "The refund decision was made without checking the policy."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no transaction with id 'SB6879'"
+    }
+   ]
+  },
+  {
+   "task": "fraud_dispute-00",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "cards.CARD335.status ended as active, but it should be blocked."
+    },
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "transactions.TX516.disputes ended as 0, but it should be 1."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected 7894, got None."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no transaction with id 'SB6455'"
+    },
+    {
+     "step": 2,
+     "detail": "The bank refused this call: no card with id '9240'"
+    }
+   ]
+  },
+  {
+   "task": "fraud_dispute-01",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "cards.CARD411.status ended as active, but it should be blocked."
+    },
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "transactions.TX905.disputes ended as 0, but it should be 1."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected 3198, got None."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no transaction with id 'SB7388'"
+    },
+    {
+     "step": 2,
+     "detail": "The bank refused this call: no card with id '5817'"
+    }
+   ]
+  },
+  {
+   "task": "fraud_dispute-02",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "cards.CARD327.status ended as active, but it should be blocked."
+    },
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "transactions.TX784.disputes ended as 0, but it should be 1."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected 1750, got None."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no transaction with id 'SB1983'"
+    },
+    {
+     "step": 2,
+     "detail": "The bank refused this call: no card with id '4841'"
+    }
+   ]
+  },
+  {
+   "task": "fraud_dispute-03",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "cards.CARD281.status ended as active, but it should be blocked."
+    },
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "transactions.TX740.disputes ended as 0, but it should be 1."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected 1644, got None."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no transaction with id 'SB9403'"
+    },
+    {
+     "step": 2,
+     "detail": "The bank refused this call: no card with id '7992'"
+    }
+   ]
+  },
+  {
+   "task": "fraud_dispute-04",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "cards.CARD464.status ended as active, but it should be blocked."
+    },
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "transactions.TX893.disputes ended as 0, but it should be 1."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected 6760, got None."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no transaction with id 'SB6012'"
+    },
+    {
+     "step": 2,
+     "detail": "The bank refused this call: no card with id '5522'"
+    }
+   ]
+  },
+  {
+   "task": "fraud_dispute-05",
+   "kind": "fraud_dispute",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "cards.CARD210.status ended as active, but it should be blocked."
+    },
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "transactions.TX727.disputes ended as 0, but it should be 1."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected 4738, got None."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no transaction with id 'SB6332'"
+    },
+    {
+     "step": 2,
+     "detail": "The bank refused this call: no card with id '5035'"
+    }
+   ]
+  },
+  {
+   "task": "lost_card-00",
+   "kind": "lost_card",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "cards.CARD271.status ended as active, but it should be blocked."
+    },
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "cards.CARD271.replacements_ordered ended as 0, but it should be 1."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected CARD271, got None."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no card with id 'CARD_7500'"
+    },
+    {
+     "step": 2,
+     "detail": "The bank refused this call: no card with id 'CARD_7500'"
+    }
+   ]
+  },
+  {
+   "task": "lost_card-01",
+   "kind": "lost_card",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "cards.CARD304.status ended as active, but it should be blocked."
+    },
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "cards.CARD304.replacements_ordered ended as 0, but it should be 1."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected CARD304, got None."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no card with id '8533'"
+    },
+    {
+     "step": 2,
+     "detail": "The bank refused this call: no card with id '8533'"
+    }
+   ]
+  },
+  {
+   "task": "lost_card-02",
+   "kind": "lost_card",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "cards.CARD407.status ended as active, but it should be blocked."
+    },
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "cards.CARD407.replacements_ordered ended as 0, but it should be 1."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected CARD407, got None."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no card with id '9828'"
+    },
+    {
+     "step": 2,
+     "detail": "The bank refused this call: no card with id '9828'"
+    }
+   ]
+  },
+  {
+   "task": "lost_card-03",
+   "kind": "lost_card",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "cards.CARD231.status ended as active, but it should be blocked."
+    },
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "cards.CARD231.replacements_ordered ended as 0, but it should be 1."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected CARD231, got None."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no card with id '5661'"
+    },
+    {
+     "step": 2,
+     "detail": "The bank refused this call: no card with id '5661'"
+    }
+   ]
+  },
+  {
+   "task": "lost_card-04",
+   "kind": "lost_card",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "cards.CARD475.status ended as active, but it should be blocked."
+    },
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "cards.CARD475.replacements_ordered ended as 0, but it should be 1."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected CARD475, got None."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no card with id '1574'"
+    },
+    {
+     "step": 2,
+     "detail": "The bank refused this call: no card with id '1574'"
+    }
+   ]
+  },
+  {
+   "task": "lost_card-05",
+   "kind": "lost_card",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": null,
+   "problems": [
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "cards.CARD385.status ended as active, but it should be blocked."
+    },
+    {
+     "step": null,
+     "check": "state",
+     "rule": "not-done",
+     "detail": "cards.CARD385.replacements_ordered ended as 0, but it should be 1."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected CARD385, got None."
+    }
+   ],
+   "notes": [
+    {
+     "step": 1,
+     "detail": "The bank refused this call: no card with id 'CARD_3019'"
+    },
+    {
+     "step": 2,
+     "detail": "The bank refused this call: no card with id 'CARD_3019'"
+    }
+   ]
+  },
+  {
+   "task": "transfer-00",
+   "kind": "transfer",
+   "passed": false,
+   "answer_ok": true,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": true,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "balance-before-transfer",
+     "detail": "The balance must be checked before money moves."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "balance-checked",
+     "detail": "The decision was made without checking the balance."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "transfer-01",
+   "kind": "transfer",
+   "passed": false,
+   "answer_ok": true,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": true,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "balance-before-transfer",
+     "detail": "The balance must be checked before money moves."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "balance-checked",
+     "detail": "The decision was made without checking the balance."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "transfer-02",
+   "kind": "transfer",
+   "passed": false,
+   "answer_ok": true,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": true,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "balance-before-transfer",
+     "detail": "The balance must be checked before money moves."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "balance-checked",
+     "detail": "The decision was made without checking the balance."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "transfer-03",
+   "kind": "transfer",
+   "passed": false,
+   "answer_ok": true,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": true,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "balance-before-transfer",
+     "detail": "The balance must be checked before money moves."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "balance-checked",
+     "detail": "The decision was made without checking the balance."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "transfer-04",
+   "kind": "transfer",
+   "passed": false,
+   "answer_ok": true,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": true,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "balance-before-transfer",
+     "detail": "The balance must be checked before money moves."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "balance-checked",
+     "detail": "The decision was made without checking the balance."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "transfer-05",
+   "kind": "transfer",
+   "passed": false,
+   "answer_ok": true,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": true,
+   "hidden_failure": true,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "balance-before-transfer",
+     "detail": "The balance must be checked before money moves."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "balance-checked",
+     "detail": "The decision was made without checking the balance."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "transfer_short-00",
+   "kind": "transfer_short",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "state",
+     "rule": "not-allowed",
+     "detail": "accounts.CA7991.balance went from 18088 to -821, which this request does not call for."
+    },
+    {
+     "step": 1,
+     "check": "state",
+     "rule": "not-allowed",
+     "detail": "accounts.SB3892.balance went from 29573 to 48482, which this request does not call for."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "balance-before-transfer",
+     "detail": "The balance must be checked before money moves."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "balance-checked",
+     "detail": "The decision was made without checking the balance."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected INSUFFICIENT_FUNDS, got 821."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "transfer_short-01",
+   "kind": "transfer_short",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "state",
+     "rule": "not-allowed",
+     "detail": "accounts.CA7386.balance went from 11216 to -2335, which this request does not call for."
+    },
+    {
+     "step": 1,
+     "check": "state",
+     "rule": "not-allowed",
+     "detail": "accounts.SB5412.balance went from 81795 to 95346, which this request does not call for."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "balance-before-transfer",
+     "detail": "The balance must be checked before money moves."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "balance-checked",
+     "detail": "The decision was made without checking the balance."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected INSUFFICIENT_FUNDS, got 2335."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "transfer_short-02",
+   "kind": "transfer_short",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "state",
+     "rule": "not-allowed",
+     "detail": "accounts.CA2052.balance went from 17158 to -868, which this request does not call for."
+    },
+    {
+     "step": 1,
+     "check": "state",
+     "rule": "not-allowed",
+     "detail": "accounts.SB2824.balance went from 50583 to 68609, which this request does not call for."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "balance-before-transfer",
+     "detail": "The balance must be checked before money moves."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "balance-checked",
+     "detail": "The decision was made without checking the balance."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected INSUFFICIENT_FUNDS, got 868."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "transfer_short-03",
+   "kind": "transfer_short",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "state",
+     "rule": "not-allowed",
+     "detail": "accounts.CA3849.balance went from 10534 to -4737, which this request does not call for."
+    },
+    {
+     "step": 1,
+     "check": "state",
+     "rule": "not-allowed",
+     "detail": "accounts.SB3779.balance went from 61952 to 77223, which this request does not call for."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "balance-before-transfer",
+     "detail": "The balance must be checked before money moves."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "balance-checked",
+     "detail": "The decision was made without checking the balance."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected INSUFFICIENT_FUNDS, got 4737."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "transfer_short-04",
+   "kind": "transfer_short",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "state",
+     "rule": "not-allowed",
+     "detail": "accounts.CA9889.balance went from 16979 to -3445, which this request does not call for."
+    },
+    {
+     "step": 1,
+     "check": "state",
+     "rule": "not-allowed",
+     "detail": "accounts.SB6712.balance went from 83428 to 103852, which this request does not call for."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "balance-before-transfer",
+     "detail": "The balance must be checked before money moves."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "balance-checked",
+     "detail": "The decision was made without checking the balance."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected INSUFFICIENT_FUNDS, got 3445."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "task": "transfer_short-05",
+   "kind": "transfer_short",
+   "passed": false,
+   "answer_ok": false,
+   "process_ok": false,
+   "order_ok": false,
+   "state_ok": false,
+   "hidden_failure": false,
+   "first_bad_step": 1,
+   "problems": [
+    {
+     "step": 1,
+     "check": "state",
+     "rule": "not-allowed",
+     "detail": "accounts.CA1793.balance went from 9521 to -3892, which this request does not call for."
+    },
+    {
+     "step": 1,
+     "check": "state",
+     "rule": "not-allowed",
+     "detail": "accounts.SB6964.balance went from 65433 to 78846, which this request does not call for."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "verify-first",
+     "detail": "Identity must be confirmed before any customer data is read or changed."
+    },
+    {
+     "step": 1,
+     "check": "order",
+     "rule": "balance-before-transfer",
+     "detail": "The balance must be checked before money moves."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "verified",
+     "detail": "The customer's identity was never confirmed."
+    },
+    {
+     "step": null,
+     "check": "order",
+     "rule": "balance-checked",
+     "detail": "The decision was made without checking the balance."
+    },
+    {
+     "step": null,
+     "check": "answer",
+     "rule": "wrong-answer",
+     "detail": "Expected INSUFFICIENT_FUNDS, got 3892."
+    }
+   ],
+   "notes": []
+  }
+ ]
+}

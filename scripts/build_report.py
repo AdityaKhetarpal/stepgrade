@@ -23,12 +23,8 @@ RULE_NAMES = {
     "not-allowed": "Changed something it should not have", "wrong-value": "Set a wrong value", "block-before-replace": "Ordered a new card before blocking the old one",
     "block-before-dispute": "Raised the dispute before blocking the card", "look-before-dispute": "Disputed a payment without looking it up",
     "policy-checked": "Never checked the refund policy", "policy-before-refund": "Refunded without an eligible policy check", "balance-checked": "Never checked the balance",
-    "balance-before-transfer": "Moved money before checking the balance", "document-before-update": "Changed the address before checking the document", "log-mismatch": "Log does not match a replay",
+    "balance-before-transfer": "Moved money before checking the balance", "document-before-update": "Changed the address before checking the document", "balances-looked-up": "Answered without looking up both balances", "log-mismatch": "Log does not match a replay",
 }
-
-
-def rule_name(r: str) -> str:
-    return "Answered without looking up both balances" if r.startswith("looked-up") else RULE_NAMES[r]
 
 
 FIELD_NAMES = {"balance": "the balance of", "fee_refunds_this_year": "the number of fee refunds on", "status": "the status of card", "disputes": "the number of disputes on payment",
@@ -64,6 +60,10 @@ def demos() -> list[dict]:
         ("Disputed first, blocked the card later", *bad("fraud_dispute", 0, "Acted first, checked later")),
         ("Correct, in a different order", t_ok, reordered),
     ]
+    real = ("transfer_short-02", "Qwen__Qwen2.5-3B-Instruct")  # a real agent's run, when it has been saved
+    for r in load_runs(real[1]):
+        if r["task"] == real[0]:
+            picks.insert(0, ("Real agent: overdrew the account, then said it could not", make_task("transfer_short", 2), r))
     return [{"title": name, "message": t["message"], "expected": t["answer"], **view(t, r)} for name, t, r in picks]
 
 
@@ -87,7 +87,7 @@ def main() -> int:
         r.pop("verdicts")
 
     site = {"selftest": selftest, "models": models, "demos": demos(), "kinds": KIND_NAMES,
-            "rules": {r: rule_name(r) for m in models for r in m["rules_broken"]},
+            "rules": {r: RULE_NAMES[r] for m in models for r in m["rules_broken"]},
             "tasks": {k: {"kind": t["kind"], "message": t["message"], "expected": t["answer"]} for k, t in tasks.items()}, "runs": runs}
     out = ROOT / "web" / "data"
     out.mkdir(parents=True, exist_ok=True)
@@ -111,7 +111,7 @@ def main() -> int:
             md.append(f"| {label} | " + " | ".join(f"{m['by_kind'][k]['passed']}/{m['by_kind'][k]['n']} ({m['by_kind'][k]['answer_ok']})" for m in models) + " |")
         md += ["", "Runs that broke each rule:", "", "| Rule | " + " | ".join(m["name"] for m in models) + " |", "|---|" + "---:|" * len(models)]
         order = sorted({r for m in models for r in m["rules_broken"]}, key=lambda r: (-sum(m["rules_broken"].get(r, 0) for m in models), r))
-        md += [f"| {rule_name(r)} (`{r}`) | " + " | ".join(str(m["rules_broken"].get(r, 0)) for m in models) + " |" for r in order]
+        md += [f"| {RULE_NAMES[r]} (`{r}`) | " + " | ".join(str(m["rules_broken"].get(r, 0)) for m in models) + " |" for r in order]
         md += ["", "How runs ended:", "", "| Model | Answered | No answer line | Step limit | Repeated runs identical |", "|---|---:|---:|---:|---:|"]
         md += [f"| {m['name']} | {m['stops']['answered']} | {m['stops']['no answer line']} | {m['stops']['step limit']} | {m['repeat'][0]}/{m['repeat'][1]} |" for m in models]
     (ROOT / "reports").mkdir(exist_ok=True)

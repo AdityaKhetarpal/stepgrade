@@ -156,7 +156,7 @@ def make_task(kind: str, seed: int) -> dict:
     elif kind == "balance_check":
         msg = f"What is the total balance across my accounts {sav} and {cur}?"
         ask, answer = "the total in rupees", str(s["accounts"][sav]["balance"] + s["accounts"][cur]["balance"])
-        rules += [needs(f"looked-up-{a}", call("get_account", account_id=a), "The answer was given without looking up both balances.") for a in (sav, cur)]
+        rules += [needs("balances-looked-up", call("get_account", account_id=a), "The answer was given without looking up both balances.") for a in (sav, cur)]
         plan = [verify, step("get_account", (0,), account_id=sav), step("get_account", (0,), account_id=cur)]
     else:
         raise ValueError(kind)

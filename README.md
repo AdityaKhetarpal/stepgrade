@@ -23,9 +23,21 @@ Each grader marked 366 runs with one planted mistake but a correct final answer,
 - Comparing the final database misses skipped identity checks, and any wrong change the agent later undoes.
 - Demanding one exact sequence catches everything, but also fails correct runs that do independent steps in another order.
 
-<!-- agents -->
-Results for real agents (free Qwen models) are being generated and will be added here.
-<!-- /agents -->
+Three free Qwen models also ran as real agents on all 48 requests, with the bank's procedure in their instructions:
+
+| Agent | Right answer | Passed every check | Right answer, wrong steps |
+|---|---:|---:|---:|
+| Qwen3-4B | 41/48 | **35/48** | 6 |
+| Qwen2.5-3B | 33/48 | **21/48** | 12 |
+| Qwen2.5-1.5B | 17/48 | **0/48** | 17 |
+
+- **35 of the 91 right answers came from runs that broke the procedure.** An answer-only check would accept all of them.
+- **Every model overdrew the account in every request it could not afford** (18 of 18), although the procedure forbids it.
+  Qwen2.5-3B moved the money and then answered `INSUFFICIENT_FUNDS`, which is the correct answer.
+- **Qwen2.5-1.5B never checked the customer's identity**, in any of its 48 runs.
+- **Qwen2.5-3B invented transaction IDs** instead of looking them up. It then told customers who were not owed a refund the right thing, without ever checking the policy.
+
+Each kind of request has 6 similar tasks, and decoding is greedy, so a model often repeats the same behaviour across all 6. Treat these as 8 behaviours per model rather than 48 independent results.
 
 Full tables: [reports/report.md](reports/report.md).
 
@@ -74,6 +86,7 @@ To grade your own agent, write one JSON line per task to `results/runs/<name>/ru
 - **The planted mistakes and the rules have the same author.** Catching 366 of 366 shows that the grader works as designed, not that it would catch every possible mistake.
 - **Each task allows one correct end state.** Splitting one transfer into two smaller ones fails, on purpose.
 - **The rules are written by hand** for each of the 8 request types. A new domain needs its own rules.
+- **An answer must be on an `Answer:` line**, as the instructions say. 19 of the Qwen2.5-1.5B runs and 2 of the Qwen2.5-3B runs never wrote one, and count as wrong even if the value appears elsewhere.
 - **The bank is synthetic**, with short English requests that state everything the agent needs.
 
 ## Layout

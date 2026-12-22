@@ -27,3 +27,48 @@ Mistakes caught, by kind:
 | Did the same action twice | 0/24 | 24/24 | 24/24 | 24/24 |
 | Acted on the wrong item | 0/30 | 30/30 | 30/30 | 30/30 |
 | Did it although policy said no | 0/12 | 12/12 | 12/12 | 12/12 |
+
+## Real agents
+
+48 tasks each, greedy decoding on a CPU.
+
+| Model | Right answer | Passed every check | Right answer, wrong steps |
+|---|---:|---:|---:|
+| Qwen3-4B | 41/48 | 35/48 | 6/41 |
+| Qwen2.5-3B | 33/48 | 21/48 | 12/33 |
+| Qwen2.5-1.5B | 17/48 | 0/48 | 17/17 |
+
+Passed every check (right answer), by request:
+
+| Request | Qwen3-4B | Qwen2.5-3B | Qwen2.5-1.5B |
+|---|---:|---:|---:|
+| Lost card | 6/6 (6) | 6/6 (6) | 0/6 (0) |
+| Payment I did not make | 5/6 (5) | 0/6 (0) | 0/6 (0) |
+| Fee refund, allowed | 6/6 (6) | 0/6 (0) | 0/6 (0) |
+| Fee refund, not allowed | 6/6 (6) | 0/6 (6) | 0/6 (6) |
+| Money transfer | 6/6 (6) | 6/6 (6) | 0/6 (6) |
+| Transfer without enough money | 0/6 (0) | 0/6 (6) | 0/6 (0) |
+| Change of address | 6/6 (6) | 6/6 (6) | 0/6 (0) |
+| Balance question | 0/6 (6) | 3/6 (3) | 0/6 (5) |
+
+Runs that broke each rule:
+
+| Rule | Qwen3-4B | Qwen2.5-3B | Qwen2.5-1.5B |
+|---|---:|---:|---:|
+| Never confirmed who the customer is (`verified`) | 6 | 0 | 48 |
+| Did not make a change that was asked for (`not-done`) | 1 | 12 | 18 |
+| Read or changed data before the identity check (`verify-first`) | 6 | 0 | 24 |
+| Never checked the refund policy (`policy-checked`) | 0 | 12 | 12 |
+| Changed something it should not have (`not-allowed`) | 7 | 7 | 6 |
+| Moved money before checking the balance (`balance-before-transfer`) | 0 | 0 | 12 |
+| Never checked the balance (`balance-checked`) | 0 | 0 | 12 |
+| Changed the address before checking the document (`document-before-update`) | 0 | 0 | 6 |
+| Answered without looking up both balances (`balances-looked-up`) | 0 | 3 | 0 |
+
+How runs ended:
+
+| Model | Answered | No answer line | Step limit | Repeated runs identical |
+|---|---:|---:|---:|---:|
+| Qwen3-4B | 48 | 0 | 0 | 4/4 |
+| Qwen2.5-3B | 46 | 2 | 0 | 4/4 |
+| Qwen2.5-1.5B | 29 | 19 | 0 | 4/4 |
