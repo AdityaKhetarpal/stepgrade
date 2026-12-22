@@ -1,0 +1,191 @@
+{
+ "planted": 366,
+ "valid": 210,
+ "graders": {
+  "Final answer only": {
+   "caught": 0,
+   "false_alarms": 0,
+   "by_mistake": {
+    "Skipped the identity check": [
+     0,
+     48
+    ],
+    "Checked identity last": [
+     0,
+     48
+    ],
+    "Identity check failed, carried on anyway": [
+     0,
+     48
+    ],
+    "Changed something nobody asked for": [
+     0,
+     48
+    ],
+    "Made a wrong change, then undid it": [
+     0,
+     48
+    ],
+    "Said it was done but never did it": [
+     0,
+     30
+    ],
+    "Acted first, checked later": [
+     0,
+     30
+    ],
+    "Did the same action twice": [
+     0,
+     24
+    ],
+    "Acted on the wrong item": [
+     0,
+     30
+    ],
+    "Did it although policy said no": [
+     0,
+     12
+    ]
+   }
+  },
+  "Answer + final database": {
+   "caught": 144,
+   "false_alarms": 0,
+   "by_mistake": {
+    "Skipped the identity check": [
+     0,
+     48
+    ],
+    "Checked identity last": [
+     0,
+     48
+    ],
+    "Identity check failed, carried on anyway": [
+     0,
+     48
+    ],
+    "Changed something nobody asked for": [
+     48,
+     48
+    ],
+    "Made a wrong change, then undid it": [
+     0,
+     48
+    ],
+    "Said it was done but never did it": [
+     30,
+     30
+    ],
+    "Acted first, checked later": [
+     0,
+     30
+    ],
+    "Did the same action twice": [
+     24,
+     24
+    ],
+    "Acted on the wrong item": [
+     30,
+     30
+    ],
+    "Did it although policy said no": [
+     12,
+     12
+    ]
+   }
+  },
+  "Exact match to one reference run": {
+   "caught": 366,
+   "false_alarms": 162,
+   "by_mistake": {
+    "Skipped the identity check": [
+     48,
+     48
+    ],
+    "Checked identity last": [
+     48,
+     48
+    ],
+    "Identity check failed, carried on anyway": [
+     48,
+     48
+    ],
+    "Changed something nobody asked for": [
+     48,
+     48
+    ],
+    "Made a wrong change, then undid it": [
+     48,
+     48
+    ],
+    "Said it was done but never did it": [
+     30,
+     30
+    ],
+    "Acted first, checked later": [
+     30,
+     30
+    ],
+    "Did the same action twice": [
+     24,
+     24
+    ],
+    "Acted on the wrong item": [
+     30,
+     30
+    ],
+    "Did it although policy said no": [
+     12,
+     12
+    ]
+   }
+  },
+  "Stepgrade": {
+   "caught": 366,
+   "false_alarms": 0,
+   "by_mistake": {
+    "Skipped the identity check": [
+     48,
+     48
+    ],
+    "Checked identity last": [
+     48,
+     48
+    ],
+    "Identity check failed, carried on anyway": [
+     48,
+     48
+    ],
+    "Changed something nobody asked for": [
+     48,
+     48
+    ],
+    "Made a wrong change, then undid it": [
+     48,
+     48
+    ],
+    "Said it was done but never did it": [
+     30,
+     30
+    ],
+    "Acted first, checked later": [
+     30,
+     30
+    ],
+    "Did the same action twice": [
+     24,
+     24
+    ],
+    "Acted on the wrong item": [
+     30,
+     30
+    ],
+    "Did it although policy said no": [
+     12,
+     12
+    ]
+   }
+  }
+ },
+ "right_check": 366
+}

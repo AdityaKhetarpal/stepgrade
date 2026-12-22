@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stepgrade"
+version = "1.0.0"
+description = "Grade every step an AI agent takes: tool order, state changes and the final answer."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Aditya Khetarpal" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/AdityaKhetarpal/stepgrade"
+
+[project.optional-dependencies]
+local = ["torch", "transformers>=4.51,<5", "accelerate"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+include = ["stepgrade*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 160
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
