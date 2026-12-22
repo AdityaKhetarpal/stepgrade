@@ -13,9 +13,9 @@
   "verified": 48,
   "verify-first": 24,
   "not-done": 18,
-  "policy-checked": 12,
   "balance-before-transfer": 12,
   "balance-checked": 12,
+  "policy-checked": 12,
   "document-before-update": 6,
   "not-allowed": 6
  },

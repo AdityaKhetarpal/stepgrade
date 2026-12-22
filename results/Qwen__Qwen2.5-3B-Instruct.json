@@ -10,8 +10,8 @@
   "state": 19
  },
  "rules_broken": {
-  "policy-checked": 12,
   "not-done": 12,
+  "policy-checked": 12,
   "not-allowed": 7,
   "balances-looked-up": 3
  },

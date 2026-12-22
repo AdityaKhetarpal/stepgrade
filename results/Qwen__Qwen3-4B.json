@@ -11,8 +11,8 @@
  },
  "rules_broken": {
   "not-allowed": 7,
-  "verify-first": 6,
   "verified": 6,
+  "verify-first": 6,
   "not-done": 1
  },
  "by_kind": {

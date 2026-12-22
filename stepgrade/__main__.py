@@ -45,11 +45,12 @@ def summarise(name: str) -> dict:
         raise SystemExit(f"{name}: expected {len(tasks)} runs, one per task; found {len(got)} ({len(set(got))} different tasks).")
     verdicts = [grade(tasks[r["task"]], r) for r in runs]
     n = len(verdicts)
+    broken = Counter(r for v in verdicts for r in {p["rule"] for p in v["problems"] if p["check"] != "answer"})
     checks = Counter(c for v in verdicts for c in {p["check"] for p in v["problems"]})
     return {
         "model": name.replace("__", "/"), "runs": n, "answer_ok": sum(v["answer_ok"] for v in verdicts), "passed": sum(v["passed"] for v in verdicts),
         "hidden_failures": sum(v["hidden_failure"] for v in verdicts), "failed_checks": dict(sorted(checks.items())),
-        "rules_broken": dict(Counter(r for v in verdicts for r in {p["rule"] for p in v["problems"] if p["check"] != "answer"}).most_common()),
+        "rules_broken": dict(sorted(broken.items(), key=lambda kv: (-kv[1], kv[0]))),  # ties by name, so the file never reorders
         "by_kind": {k: {"n": sum(v["kind"] == k for v in verdicts), "answer_ok": sum(v["answer_ok"] for v in verdicts if v["kind"] == k),
                         "passed": sum(v["passed"] for v in verdicts if v["kind"] == k)} for k in dict.fromkeys(v["kind"] for v in verdicts)},
         "verdicts": verdicts,
