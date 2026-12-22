@@ -22,4 +22,5 @@ jobs:
           python -m stepgrade selftest
           python -m stepgrade grade
           python scripts/build_report.py
+          node scripts/prerender.mjs
           git diff --exit-code -- .
