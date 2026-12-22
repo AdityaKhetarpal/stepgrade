@@ -27,22 +27,16 @@ function stairs(d) {
   const cut = (s) => (s.length > 24 ? "Unknown tool" : s);
   // Stairs under the headline stay low; the ones to its right climb.
   const height = (k) => { const x = k / n, top = (n - 1) / n; return Math.round(x < 0.62 ? 112 + 130 * (x / 0.62) : 242 + 344 * ((x - 0.62) / (top - 0.62))); };
-  $("#stairs").style.setProperty("--n", n);
-  $("#stairs").innerHTML = d.steps.map((s, k) => `<div class="stair${bad.has(k + 1) ? " bad" : ""}" style="--i:${k + 1};--h:${height(k)}px"><b>${k + 1}</b><span>${esc(cut(TOOL[s.tool] || s.tool))}</span></div>`).join("") +
-    `<div class="stair end" style="--i:${n};--h:586px"><span>Right answer</span><strong>${d.passed ? "Pass" : "Fail"}</strong></div>`;
+  $("#stairs").innerHTML = d.steps.map((s, k) => `<div class="stair${bad.has(k + 1) ? " bad" : ""}" style="--n:${n};--i:${k + 1};--h:${height(k)}px"><b>${k + 1}</b><span>${esc(cut(TOOL[s.tool] || s.tool))}</span></div>`).join("") +
+    `<div class="stair end" style="--n:${n};--i:${n};--h:586px"><span>Right answer</span><strong>${d.passed ? "Pass" : "Fail"}</strong></div>`;
 }
 
-function setupDemo(demos) {
-  $("#tabs").innerHTML = demos.map((d, k) => `<button type="button" data-k="${k}">${esc(d.title)}</button>`).join("");
-  const show = (k) => {
-    const d = demos[k];
-    stairs(d);
-    document.querySelectorAll("#tabs button").forEach((b, j) => b.setAttribute("aria-pressed", String(j === k)));
-    $("#demo-run").innerHTML = `<div class="panel">${runHtml(d.message, d, d.expected)}</div>`;
-    $("#demo-verdicts").innerHTML = `<div class="panel"><h3>What each check says</h3>${Object.entries(d.verdicts).map(([n, ok]) => `<div class="verdict"><span>${esc(n)}</span>${word(ok)}</div>`).join("")}</div>`;
-  };
-  $("#tabs").onclick = (e) => { const b = e.target.closest("button"); if (b) show(+b.dataset.k); };
-  show(0);
+function showDemo(demos, k) {
+  const d = demos[k];
+  stairs(d);
+  $("#tabs").innerHTML = demos.map((x, j) => `<button type="button" data-k="${j}" aria-pressed="${j === k}">${esc(x.title)}</button>`).join("");
+  $("#demo-run").innerHTML = `<div class="panel">${runHtml(d.message, d, d.expected)}</div>`;
+  $("#demo-verdicts").innerHTML = `<div class="panel"><h3>What each check says</h3>${Object.entries(d.verdicts).map(([n, ok]) => `<div class="verdict"><span>${esc(n)}</span>${word(ok)}</div>`).join("")}</div>`;
 }
 
 function setupGraders(st) {
@@ -69,11 +63,11 @@ function setupAgents(d) {
   $("#agents-body").innerHTML = d.models.map((m) => `<div class="agent"><h3>${esc(m.name)}</h3><div class="segs">${seg(m.passed, "passed every check", "pass")}${seg(m.hidden_failures, "right answer, wrong steps", "hid")}${seg(m.runs - m.answer_ok, "wrong answer", "wrong")}</div></div>`).join("") +
     `<h3>What went wrong</h3><p class="sub">Number of runs, out of ${total}, with each problem. One run can have several.</p><div class="scroll" tabindex="0" role="region" aria-label="Problems by agent"><table><thead><tr><th scope="col">Problem</th>${d.models.map((m) => `<th scope="col" class="n">${esc(m.name)}</th>`).join("")}</tr></thead><tbody>${
       rules.map(([r, c]) => `<tr><th scope="row">${esc(d.rules[r])}</th>${c.map((x) => `<td class="n">${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  setupBrowse(d);
 }
 
 function setupBrowse(d) {
-  $("#browse").hidden = false;
+  $("#browse-status").hidden = true;
+  $("#browse-body").hidden = false;
   $("#f-model").innerHTML += d.models.map((m) => `<option>${esc(m.name)}</option>`).join("");
   $("#f-kind").innerHTML += Object.entries(d.kinds).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join("");
   const label = (r) => (r.passed ? '<span class="chip ok-t">Passed</span>' : `<span class="chip bad-t">${r.answer_ok ? "Right answer, wrong steps" : "Wrong answer"}</span>`);
@@ -90,7 +84,25 @@ function setupBrowse(d) {
   render();
 }
 
-fetch("data/site.json").then((r) => r.json()).then((d) => {
-  const st = d.selftest;
-  setupDemo(d.demos); setupGraders(st); setupAgents(d);
-}).catch((e) => { console.error(e); $("#demo-run").innerHTML = "<p>Could not load the results. Please reload the page.</p>"; });
+// Everything above the run browser is already in index.html (scripts/prerender.mjs puts it there with the functions above).
+// Only the full list of runs is fetched, so a slow or blocked request cannot leave the page empty.
+function loadRuns() {
+  const status = $("#browse-status");
+  status.textContent = "Loading the runs…";
+  fetch("data/site.json").then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }).then(setupBrowse).catch((e) => {
+    console.error(e);
+    status.innerHTML = 'The list of runs did not load. <button class="btn" type="button">Try again</button>';
+    status.querySelector("button").onclick = loadRuns;
+  });
+}
+
+if (typeof window !== "undefined") {
+  const demos = JSON.parse($("#demo-data").textContent);
+  $("#tabs").onclick = (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    showDemo(demos, +b.dataset.k);
+    $(`#tabs [data-k="${b.dataset.k}"]`).focus({ preventScroll: true });
+  };
+  loadRuns();
+}
