@@ -8,55 +8,55 @@
 <meta property="og:title" content="Stepgrade: check an AI agent's steps, not only its answer">
 <meta property="og:description" content="The right answer can hide the wrong steps. Stepgrade checks the order, every change, and the answer.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffd21f">
+<link rel="preload" href="overpass.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap row">
-  <a class="brand" href="#main"><img src="favicon.svg" alt="" width="26" height="26"> Stepgrade</a>
-  <nav aria-label="Sections"><a href="#try">See a run</a><a href="#graders">Comparison</a><a href="#agents">Real agents</a><a href="https://github.com/AdityaKhetarpal/stepgrade">GitHub</a></nav>
+  <a class="brand" href="#main"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 44h11v16H4zM19 31h11v29H19zM49 5h11v55H49z"/><path class="r" d="M34 60 31 43l12-3 2 20z"/></svg>Stepgrade</a>
+  <nav aria-label="Sections"><a href="#how">What it checks</a><a href="#graders">Comparison</a><a href="#agents">Real agents</a><a href="#browse">All runs</a><a href="https://github.com/AdityaKhetarpal/stepgrade">GitHub</a></nav>
 </div></header>
 <main id="main">
-  <section class="hero wrap">
-    <p class="eyebrow">AI evaluation · Project 2 of 12</p>
-    <h1>Right answer. Wrong steps. <span class="hl">That is a fail.</span></h1>
-    <p class="lede">An AI agent in a bank can tell a customer "your card is blocked" and be right, after skipping the identity check or moving money
-      it should not have touched. Stepgrade checks <strong>every step the agent takes</strong>, not only what it says at the end.</p>
-    <div class="stats" id="stats"></div>
-  </section>
-
-  <section class="band" id="try"><div class="wrap">
-    <h2>See a run, step by step</h2>
-    <p class="sub">Every run here ends with the correct answer. Pick one and see which checks notice a problem. The first is a real run by Qwen2.5-3B; the others are examples.</p>
+  <section class="hero" id="try"><div class="wrap open">
+    <div class="intro">
+      <h1><span>Right answer.</span> <span>Wrong steps.</span> <span>That is a fail.</span></h1>
+      <p class="lede">An AI agent in a bank can give the correct answer after skipping the identity check or moving money it should not have touched. Stepgrade checks every step it takes.</p>
+    </div>
+    <div class="stairs" id="stairs" aria-hidden="true"></div>
+  </div></section>
+  <section class="pick" aria-labelledby="pick-h"><div class="wrap">
+    <h2 id="pick-h">Pick a run. All five end with the correct answer.</h2>
     <div class="tabs" id="tabs" role="group" aria-label="Choose a run"></div>
-    <div class="demo"><div id="demo-run"></div><div id="demo-verdicts"></div></div>
+  </div></section>
+  <section class="detail"><div class="wrap demo" aria-live="polite"><div id="demo-run"></div><div id="demo-verdicts"></div></div></section>
+
+  <section class="dark" id="how"><div class="wrap">
+    <h2>Three things every run must get right</h2>
+    <div class="cards">
+      <article class="card"><svg viewBox="0 0 96 56" aria-hidden="true"><path d="M0 40h28v16H0zM34 22h28v34H34z"/><path class="r" d="M68 4h28v52H68z"/><path class="k" d="M74 18l8-8 8 8M82 11v18" fill="none"/></svg><h3>The order</h3><p>Some steps must come first: confirm who the customer is, check the policy, block the stolen card. Steps that do not depend on each other can go in any order.</p></article>
+      <article class="card"><svg viewBox="0 0 96 56" aria-hidden="true"><path d="M0 0h28v24H0zM34 0h28v24H34zM68 0h28v24H68zM0 32h28v24H0zM68 32h28v24H68z"/><path class="r" d="M34 32h28v24H34z"/></svg><h3>Every change</h3><p>Each request allows a short list of changes. Any other change fails the run at the step that made it, even if the agent puts it back later.</p></article>
+      <article class="card"><svg viewBox="0 0 96 56" aria-hidden="true"><path d="M4 24h18v16H4zM18 40h18v16H18zM32 26h18v16H32zM46 12h18v16H46zM60 0h18v14H60z"/></svg><h3>The answer</h3><p>The final answer still has to be right. Marking is done by code, not by another AI, so the same run always gets the same result.</p></article>
+    </div>
   </div></section>
 
-  <section class="wrap" id="how">
-    <h2>What it checks</h2>
-    <div class="cards">
-      <article class="card"><h3>The order</h3><p>Some steps must come first: confirm who the customer is, check the policy, block the stolen card. Steps that do not depend on each other can go in any order.</p></article>
-      <article class="card"><h3>Every change</h3><p>Each request allows a short list of changes. Any other change fails the run at the step that made it, even if the agent puts it back later.</p></article>
-      <article class="card"><h3>The answer</h3><p>The final answer still has to be right. Marking is done by code, not by another AI, so the same run always gets the same result.</p></article>
-    </div>
-  </section>
-
-  <section class="band" id="graders"><div class="wrap">
-    <h2>Compared with simpler checks</h2>
+  <section id="graders"><div class="wrap">
+    <h2>Simpler checks miss mistakes or fail good runs</h2>
     <p class="sub" id="graders-sub"></p>
-    <div class="scroll" tabindex="0" role="region" aria-label="Checks compared"><table id="graders-table"></table></div>
+    <div id="graders-bars"></div>
     <h3>Which mistakes each check notices</h3>
     <div class="scroll" tabindex="0" role="region" aria-label="Mistakes noticed by each check"><table id="mistakes-table"></table></div>
     <p class="muted small">These mistakes were planted by the author of the grader, so catching all of them shows that it works as designed. It does not prove that it would catch every possible mistake.</p>
   </div></section>
 
-  <section class="wrap" id="agents">
-    <h2>Real AI agents, graded</h2>
+  <section class="yellow" id="agents"><div class="wrap">
+    <h2 id="agents-h">Real AI agents, graded</h2>
     <p class="sub" id="agents-sub"></p>
     <div id="agents-body"></div>
-  </section>
+  </div></section>
 
-  <section class="band" id="browse" hidden><div class="wrap">
+  <section id="browse" hidden><div class="wrap">
     <h2>Browse every run</h2>
     <div class="filters">
       <label>Agent <select id="f-model"><option value="">All</option></select></label>
@@ -68,7 +68,7 @@
     <button class="btn" id="more" type="button">Show more</button>
   </div></section>
 </main>
-<footer class="wrap foot"><p>Built by <a href="https://adityakhetarpal.vercel.app/">Aditya Khetarpal</a>. Code and method on <a href="https://github.com/AdityaKhetarpal/stepgrade">GitHub</a>. The bank, its customers and all their details are made up.</p></footer>
+<footer class="dark foot"><div class="wrap"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M4 44h11v16H4zM19 31h11v29H19zM49 5h11v55H49z"/><path class="r" d="M34 60 31 43l12-3 2 20z"/></svg><p>Built by <a href="https://adityakhetarpal.vercel.app/">Aditya Khetarpal</a>. Code and method on <a href="https://github.com/AdityaKhetarpal/stepgrade">GitHub</a>. The bank, its customers and all their details are made up.</p></div></footer>
 <script src="app.js" defer></script>
 </body>
 </html>
